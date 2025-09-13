@@ -1,0 +1,145 @@
+/* ============ 기본 ============ */
+body{
+  font-family:"Arial",sans-serif;
+  margin:0; padding:0;
+  background:#f8f9fa;
+  color:#333; line-height:1.6;
+}
+section{ padding:2rem; max-width:900px; margin:auto; }
+h2{ text-align:center; margin-bottom:1rem; color:#444; }
+
+/* ============ 헤더 ============ */
+header{
+  background:linear-gradient(90deg,#ff7f50,#ffb347);
+  color:#fff; text-align:center; padding:2rem 1rem;
+}
+header h1{ margin:0; font-size:2.8rem; }
+header .video-title{ margin-top:1rem; font-size:1.6rem; font-weight:bold; color:#fff; }
+
+.header-container{
+  display:flex; align-items:center; justify-content:center; gap:1rem; position:relative;
+}
+.doll-img{ width:80px; height:auto; }
+.left-doll{ transform:scaleX(-1) rotate(-10deg); }
+.right-doll{ transform:rotate(10deg); }
+
+/* ============ 도입 문구 ============ */
+.sub-title{ text-align:center; font-size:1.5rem; font-weight:bold; margin-bottom:1rem; }
+.black-text{ color:#000; }
+.highlight-text{ color:#ff7f50; }
+
+/* 고정 노트 박스(피노키오 이야기) */
+.note-box{
+  background:#ffe5cc; border:2px solid #ffb347; border-radius:10px;
+  width:80%; margin:1rem auto; padding:1rem 1.5rem;
+  font-size:1.1rem; line-height:1.9; color:#333;
+  box-shadow:0 2px 5px rgba(0,0,0,.1);
+  pointer-events:none; user-select:none;
+}
+.note-box .note-title{
+  color:#ff7f50; font-weight:800;
+  font-size:1.35rem; margin-bottom:.8rem; text-align:center;
+}
+
+/* ============ 과학 원리 카드 ============ */
+.card-container{
+  display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;
+}
+.card{
+  background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,.1);
+  padding:1rem; text-align:center; width:200px;
+}
+.card h3{ margin-bottom:.5rem; color:#ff7f50; }
+/* 글자 조금 키우기 */
+.principle-section p{ font-size:1.1rem; line-height:1.8; }
+.principle-section h3{ font-size:1.4rem; }
+
+/* 카드 내 이미지 */
+.principle-img{
+  display:block; max-width:100px; margin:.5rem auto 1rem;
+}
+
+/* ============ 과학 원리 하단 와이드 카드 (720x100) ============ */
+.principle-wide-card{
+  width:720px; height:100px;
+  margin:1.5rem auto 0; padding:1.25rem 1.5rem;
+  background:#fff; border:2px solid #e6e6e6; border-radius:14px;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
+  display:flex; flex-direction:column; justify-content:center; text-align:center;
+}
+.pwc-title{ font-size:1.4rem; margin-bottom:1rem; color:#333; }
+.pwc-desc{ font-size:1.1rem; line-height:1.9; color:#444; }
+.pwc-red{ color:#e53935; font-weight:700; }
+.pwc-blue{ color:#1e88e5; font-weight:700; }
+@media (max-width:760px){
+  .principle-wide-card{ width:100%; height:auto; min-height:260px; }
+  .pwc-title{ font-size:1.2rem; }
+  .pwc-desc{ font-size:1rem; }
+}
+
+/* ============ 제작 과정(180x150 고정) ============ */
+.build-section h2{ text-align:center; margin-bottom:1rem; color:#444; }
+.build-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,180px);
+  gap:14px; justify-content:center; max-width:900px; margin:0 auto;
+}
+.build-item{
+  width:180px; position:relative; background:#fff;
+  border:1px solid #eaeaea; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.08);
+  overflow:hidden;
+}
+.build-img{ width:180px; height:150px; object-fit:cover; display:block; }
+.step-badge{
+  position:absolute; top:8px; left:8px; width:26px; height:26px; border-radius:999px;
+  background:#ff7f50; color:#fff; font-weight:800; font-size:.9rem;
+  display:flex; align-items:center; justify-content:center; z-index:2;
+}
+.build-caption{ margin:0; padding:8px 10px 10px; font-size:.9rem; line-height:1.4; color:#333; }
+
+/* ============ 준비물 & 유의사항 ============ */
+.prep-section h2{ text-align:center; margin-bottom:1rem; color:#444; }
+.prep-cards{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+.prep-card{
+  background:#fff; border-left:6px solid #ff7f50; border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+  padding:1rem 1.25rem; width:340px;
+}
+.prep-card.attention{ border-left-color:#e53935; display:flex; align-items:center; gap:12px; }
+.prep-icon{ width:72px; height:auto; flex-shrink:0; }
+.prep-text h3{ margin:0 0 6px 0; }
+.prep-text p{ margin:0; line-height:1.7; }
+.prep-list{ margin:.25rem 0 0; padding-left:1.1rem; }
+.prep-list li{ margin:.25rem 0; }
+.danger-strong{ color:#e53935; font-weight:800; }
+@media (max-width:760px){ .prep-card{ width:100%; } }
+
+/* ============ 가상 실험실 ============ */
+.controls{ text-align:center; margin-bottom:1rem; }
+.controls label{ margin:0 1rem; }
+.controls span{ display:inline-block; min-width:2.5rem; text-align:center; }
+canvas{
+  display:block; margin:auto; background:#e9ecef;
+  border:1px solid #ccc; border-radius:8px;
+}
+
+/* ============ 문제 해결(퀴즈 위) ============ */
+.troubleshoot-section h2{
+  text-align:center; margin-bottom:1rem; color:#444;
+}
+.ts-card{
+  background:#fff; border:1px solid #eaeaea; border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+  padding:1rem 1.25rem; max-width:900px; margin:0 auto;
+}
+.ts-line{
+  margin:0 0 .9rem 0; font-size:1.25rem; font-weight:700; line-height:1.8;
+}
+.warn-box{
+  display:flex; gap:.5rem; align-items:flex-start;
+  background:#ffe9e9; border:2px solid #e53935; border-radius:10px;
+  padding:.75rem .9rem;
+}
+.warn-title{ color:#e53935; font-weight:800; }
+
+/* ============ 퀴즈 ============ */
+.qu

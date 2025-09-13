@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>외줄 오르는 인형 만들기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 헤더 -->
+  <header>
+    <div class="header-container">
+      <img src="worker-climbing-building-wall-vector-260nw-2402820393-removebg-preview.png" alt="왼쪽 인형" class="doll-img left-doll">
+      <h1>외줄 오르는 인형 만들기</h1>
+      <img src="worker-climbing-building-wall-vector-260nw-2402820393-removebg-preview.png" alt="오른쪽 인형" class="doll-img right-doll">
+    </div>
+    <p class="video-title">줄타기 인형 실험으로 배우는 과학 원리</p>
+  </header>
+
+  <!-- 도입 문구 -->
+  <section class="video-section">
+    <h2 class="sub-title">
+      <span class="black-text">외줄오르기 인형을 통해 알아보는</span>
+      <span class="highlight-text">중력과 마찰력</span>
+    </h2>
+
+    <div class="note-box">
+      <p class="note-title">인형이 외줄을 어떻게 오를 수 있을까요?</p>
+      <p>
+        호기심이 많은 피노키오는 '햇님달님' 이야기 책을 읽고 자신도 동앗줄 타고 하늘나라로 가고 싶었어요.
+        그래서 매일매일 하늘을 향해 동앗줄을 내려달라고 소리쳤어요. 그렇게 며칠을 소리쳤을까요?
+        피노키오의 소원을 하늘이 들었는지, 드디어 동앗줄이 하늘에서 내려왔어요. 신난 피노키오는 동앗줄을 잡았어요.
+        그런데 피노키오는 밧줄을 잡고 어떻게 올라가야 하는지 몰랐어요. 불쌍한 피노키오!!!<br><br>
+        피노키오와 같은 인형이 하늘로 올라갈 수 있도록 우리가 만들어볼까요?
+      </p>
+    </div>
+  </section>
+
+  <!-- 과학 원리 -->
+  <section class="principle-section">
+    <h2>과학 원리</h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>중력</h3>
+        <img src="gravity.jpg" alt="중력 이미지" class="principle-img">
+        <p>질량을 가진 모든 물체 사이에 작용하는 서로 당기는 힘이에요. 지구에서는 물체가 아래쪽으로 끌려요.</p>
+      </div>
+      <div class="card">
+        <h3>마찰력</h3>
+        <img src="friction.png" alt="마찰력 이미지" class="principle-img">
+        <p>두 물체가 맞닿아 움직이거나 움직이려 할 때 그 운동을 방해하는 힘이에요. 항상 운동 방향의 반대편으로 작용해요.</p>
+      </div>
+<!-- ✅ 탄성력 카드 -->
+<div class="card">
+  <h3>탄성력</h3>
+  <img src="tansung.png" alt="탄성력 이미지" class="principle-img">
+  <p>
+    탄성력은 외부 힘에 의해 변형된 물체가 원래의 모양으로 되돌아가려는 복원력을 의미해요.
+    이 힘의 방향은 변형이 일어난 방향의 반대로 작용하며, 변형된 정도가 클수록 탄성력도 커져요.
+    용수철 저울, 고무줄, 번지점프용 줄 등 우리 생활 속 다양한 물체에 탄성력이 이용되고 있어요.
+  </p>
+</div>
+
+
+    </div>
+  </section>
+
+<!-- 원리 요약 와이드 카드 -->
+<div class="principle-wide-card">
+  <h3 class="pwc-title">
+    외줄오르기의 원리: 바로
+    <span class="pwc-red">탄성력(빨간색)</span>과
+    <span class="pwc-blue">마찰력(파란색)</span>!
+  </h3>
+  <p class="pwc-desc">
+    나사와 실의 <span class="pwc-blue">마찰력</span>으로 인형을 제자리에 고정시켜주고,
+    <span class="pwc-red">탄성력</span>으로 인형을 위로 올라가게 합니다.
+  </p>
+</div>
+
+
+<!-- 가상 실험실 -->
+  <section class="lab-section">
+    <h2>가상 실험실</h2>
+    <div class="controls">
+      <label>
+        마찰력:
+        <input type="range" id="friction" min="0" max="10" value="5">
+        <span id="fricVal">5</span>
+      </label>
+
+      <button onclick="startSim()">시작</button>
+      <button
+        onmousedown="startPull()" onmouseup="stopPull()" onmouseleave="stopPull()"
+        ontouchstart="startPull()" ontouchend="stopPull()"
+      >위쪽 줄 당기기</button>
+      <button onclick="resetSim()">초기화</button>
+    </div>
+
+    <canvas id="simulationCanvas" width="500" height="300"></canvas>
+  </section>
+
+<!-- 준비물 & 유의사항 -->
+<section class="prep-section">
+  <h2>준비물 & 유의사항</h2>
+
+  <div class="prep-cards">
+    <div class="prep-card">
+      <h3>준비물</h3>
+      <ul class="prep-list">
+        <li>송곳</li>
+        <li>안전장갑</li>
+        <li>볼트 조이는 공구</li>
+      </ul>
+    </div>
+
+    <!-- ✅ 유의사항 카드 (이미지+강조문구) -->
+    <div class="prep-card attention">
+      <img src="devsign3_10497.jpg" alt="손 조심 표지" class="prep-icon">
+      <div class="prep-text">
+        <h3>유의사항</h3>
+        <p>
+          송곳을 사용할 때에는 <span class="danger-strong">반드시 안전장갑</span>을 끼고
+          부품의 구멍을 뚫어주세요.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 제작 과정 -->
+<section class="build-section">
+  <h2>제작 과정</h2>
+
+  <div class="build-grid">
+    <!-- 1 -->
+    <div class="build-item">
+      <span class="step-badge">1</span>
+      <img src="1.jpg" alt="1. 몸체를 색칠합니다." class="build-img">
+      <p class="build-caption">몸체를 색칠합니다.</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="build-item">
+      <span class="step-badge">2</span>
+      <img src="2.jpg" alt="2. 팔과 다리에 구멍을 뚫고 나사를 넣습니다." class="build-img">
+      <p class="build-caption">팔과 다리에 구멍을 뚫고 나사를 넣습니다.</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="build-item">
+      <span class="step-badge">3</span>
+      <img src="3.jpg" alt="3. 팔의 끝부분에 추가 판을 덧댑니다." class="build-img">
+      <p class="build-caption">팔의 끝부분에 추가 판을 덧댑니다.</p>
+    </div>
+
+    <!-- 4 -->
+    <div class="build-item">
+      <span class="step-badge">4</span>
+      <img src="4.jpg" alt="4. 몸통을 팔과 다리와 연결해 줍니다." class="build-img">
+      <p class="build-caption">몸통을 팔과 다리와 연결해 줍니다.</p>
+    </div>
+
+    <!-- 5 -->
+    <div class="build-item">
+      <span class="step-badge">5</span>
+      <img src="5.jpg" alt="5. 다리의 발목과 허벅지쪽 나사에 고무를 끼워넣고, 팔과 다리를 고무줄로 연결합니다." class="build-img">
+      <p class="build-caption">발목·허벅지 나사에 고무를 끼우고 팔·다리를 고무줄로 연결합니다.</p>
+    </div>
+
+    <!-- 6 -->
+    <div class="build-item">
+      <span class="step-badge">6</span>
+      <img src="6.jpg" alt="6. 실을 그림과 같이 팔을 지나 다리에 교차되도록 걸어주세요." class="build-img">
+      <p class="build-caption">실을 팔을 지나 다리에 교차되도록 걸어주세요.</p>
+    </div>
+
+    <!-- 7 -->
+    <div class="build-item">
+      <span class="step-badge">7</span>
+      <img src="7.jpg" alt="7. 나머지 팔과 다리 판을 결합해줍니다." class="build-img">
+      <p class="build-caption">나머지 팔과 다리 판을 결합해줍니다.</p>
+    </div>
+
+    <!-- 8 -->
+    <div class="build-item">
+      <span class="step-badge">8</span>
+      <img src="8.jpg" alt="8. 나사들을 너트로 고정하고 팔부분의 너트만 줄에 따라 움직일 수 있도록 조절해줍니다." class="build-img">
+      <p class="build-caption">나사를 너트로 고정하고 팔 너트는 줄을 따라 움직이게 조절합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 문제 해결 (퀴즈 섹션 바로 위에 위치) -->
+<section class="troubleshoot-section">
+  <h2>문제 해결</h2>
+
+  <div class="ts-card">
+    <p class="ts-line">실을 당겼는데도 인형이 올라가지 않아요 → 팔쪽에 있는 두 개의 나사의 조임을 조절해주세요.</p>
+
+    <div class="warn-box">
+      <strong class="warn-title">주의!</strong>
+      <span>너무 실을 세게 당기면 인형의 종이 판이 구부러질 수 있으니 조심해서 당기세요.</span>
+    </div>
+  </div>
+</section>
+
+  
+
+  <!-- 참여형 퀴즈 -->
+  <section class="quiz-section">
+    <h2>참여형 퀴즈</h2>
+    <iframe
+      src="https://quizn.show/quz/play/tryPinForm.do?showSeq=683737"
+      width="100%" height="500" frameborder="0" allowfullscreen
+    ></iframe>
+  </section>
+
+  <!-- 스크립트: DOM 생성 후 실행되도록 defer -->
+  <script src="script.js" defer></script>
+</body>
+</html>
